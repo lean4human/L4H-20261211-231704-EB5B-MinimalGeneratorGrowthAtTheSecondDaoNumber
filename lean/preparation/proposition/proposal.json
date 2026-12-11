@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(R,\\mathfrak m)$ be any two-dimensional regular local ring with infinite residue field.",
+      "id": "ambient-ring",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (R : Type*) [CommRing R] [regular : IsRegularLocalRing R]\n    [Infinite (ResidueField R)] (hdim : ringKrullDim R = 2) (I : Ideal R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I$ be any $\\mathfrak m$-primary ideal",
+      "id": "primary-ideal",
+      "lean_fragment": "  ∀ (R : Type*) [CommRing R] [regular : IsRegularLocalRing R]\n    [Infinite (ResidueField R)] (hdim : ringKrullDim R = 2) (I : Ideal R),\n    I.radical = maximalIdeal R →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rings are commutative, unital, and Noetherian. Write $k=R/\\mathfrak m$. For an ideal $J$, the notation $J:x$ denotes $\\{r\\in R:rx\\in J\\}$, and $J:\\mathfrak m$ denotes $\\{r\\in R:r\\mathfrak m\\subseteq J\\}$.\n\nThe Dao number $d_{2\\mathfrak m}(I)$ is the least nonnegative integer $a$ such that for every integer $n\\ge a$, there is a nonempty Zariski-open subset $U_n$ of the $k$-vector space $\\mathfrak m/\\mathfrak m^2$ with\n$$(I\\mathfrak m^n):x=(I\\mathfrak m^n):\\mathfrak m$$\nfor every $x\\in\\mathfrak m$ whose class lies in $U_n$. The open subset may depend on $n$.",
+      "id": "second-dao-number",
+      "lean_fragment": "    I.radical = maximalIdeal R →\n    let m := maximalIdeal R\n    let cotangentDimension : Module.finrank (ResidueField R) (CotangentSpace R) = 2 := by\n      have h := (IsRegularLocalRing.iff_finrank_cotangentSpace R).mp regular\n      rw [hdim] at h\n      exact_mod_cast h\n    let coordinates := (Module.finBasisOfFinrankEq _ _ cotangentDimension).equivFun\n    let fullThresholds : Set ℕ :=\n      {a | ∀ n ≥ a,\n        let J := I * m ^ n\n        ∃ p : MvPolynomial (Fin 2) (ResidueField R), p ≠ 0 ∧\n          ∀ x : m, MvPolynomial.eval (coordinates (m.toCotangent x)) p ≠ 0 →\n            J.colon ({(x : R)} : Set R) = J.colon (m : Set R)}\n    let weaklyFullThresholds : Set ℕ :=\n      {a | ∀ n ≥ a, ((I * m ^ n) * m).colon (m : Set R) = I * m ^ n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Dao number $d_{3\\mathfrak m}(I)$ is the least nonnegative integer $b$ such that\n$$(I\\mathfrak m^{n+1}):\\mathfrak m=I\\mathfrak m^n$$\nfor every integer $n\\ge b$.",
+      "id": "third-dao-number",
+      "lean_fragment": "        let J := I * m ^ n\n        ∃ p : MvPolynomial (Fin 2) (ResidueField R), p ≠ 0 ∧\n          ∀ x : m, MvPolynomial.eval (coordinates (m.toCotangent x)) p ≠ 0 →\n            J.colon ({(x : R)} : Set R) = J.colon (m : Set R)}\n    let weaklyFullThresholds : Set ℕ :=\n      {a | ∀ n ≥ a, ((I * m ^ n) * m).colon (m : Set R) = I * m ^ n}\n    let generatorCount (J : Ideal R) : ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $d_{3\\mathfrak m}(I)\\ge 1$",
+      "id": "positive-third-dao-number",
+      "lean_fragment": "    let generatorCount (J : Ideal R) : ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mu(K)$ for the least number of generators of an ideal $K$ over $R$.",
+      "id": "minimal-generator-count",
+      "lean_fragment": "          ∀ x : m, MvPolynomial.eval (coordinates (m.toCotangent x)) p ≠ 0 →\n            J.colon ({(x : R)} : Set R) = J.colon (m : Set R)}\n    let weaklyFullThresholds : Set ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(R,\\mathfrak m)$ be any two-dimensional regular local ring with infinite residue field. Let $I$ be any $\\mathfrak m$-primary ideal with $d_{3\\mathfrak m}(I)\\ge 1$, and put $t=d_{2\\mathfrak m}(I)$. Write $\\mu(K)$ for the least number of generators of an ideal $K$ over $R$.\n\nIs it always true that\n$$\\mu(I\\mathfrak m^{t+1})=\\mu(I\\mathfrak m^t)+1?$$",
+      "id": "exact-growth",
+      "lean_fragment": "      {a | ∀ n ≥ a, ((I * m ^ n) * m).colon (m : Set R) = I * m ^ n}\n    let generatorCount (J : Ideal R) : ℕ :=\n      sInf {n : ℕ | ∃ generators : Finset R,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3deb909d184bfb89e1b50effa409c21a1979683d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the two Dao numbers as least eventual thresholds and states the proposed exact increase by one under the hypotheses of the preceding corollary.",
+      "credit": "Cleto B. Miranda-Neto, Douglas S. Queiroz, and Rafael H. Trajano posed the exact growth question in their December 2026 preprint and proved the preceding bounds. They credit H. Dao for the equality of the second and third Dao numbers in dimension two.",
+      "motivation": "The preceding corollary bounds the minimal number of generators after two consecutive shifts by the maximal ideal. The authors ask for the exact increment at the second Dao number.",
+      "statement": "Let $(R,\\mathfrak m)$ be any two-dimensional regular local ring with infinite residue field. Let $I$ be any $\\mathfrak m$-primary ideal with $d_{3\\mathfrak m}(I)\\ge 1$, and put $t=d_{2\\mathfrak m}(I)$. Write $\\mu(K)$ for the least number of generators of an ideal $K$ over $R$.\n\nIs it always true that\n$$\\mu(I\\mathfrak m^{t+1})=\\mu(I\\mathfrak m^t)+1?$$",
+      "title": "Growth in the minimal number of generators at the second Dao number"
+    },
+    "zh": {
+      "contribution": "Lean 命题用满足尾部条件的最小自然数定义两个 Dao 数，并在紧前推论的假设下表达最小生成元数恰增一的提问。",
+      "credit": "Cleto B. Miranda-Neto、Douglas S. Queiroz 和 Rafael H. Trajano 在二零二六年十二月的预印本中提出准确增量问题，并证明紧前推论中的界。二维情形下第二与第三 Dao 数的相等来自作者所引的 H. Dao 的结果。",
+      "motivation": "紧前的推论给出理想按极大理想的幂相邻两次移位后的最小生成元数的界。作者进一步询问在第二 Dao 数处的准确增量。",
+      "statement": "设 $(R,\\mathfrak m)$ 为任意剩余域无限的二维正则局部环，$I$ 为任意满足 $d_{3\\mathfrak m}(I)\\ge 1$ 的 $\\mathfrak m$-准素理想。令 $t=d_{2\\mathfrak m}(I)$，并以 $\\mu(K)$ 表示理想 $K$ 在 $R$ 上的最小生成元数。\n\n下式是否恒成立？\n$$\\mu(I\\mathfrak m^{t+1})=\\mu(I\\mathfrak m^t)+1\\;?$$",
+      "title": "第二 Dao 数处的最小生成元数增长"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231704-EB5B-MinimalGeneratorGrowthAtTheSecondDaoNumber",
+  "review_scope": {
+    "boundary_cases": "The tails begin at their threshold and allow zero as a candidate. The hypothesis excludes third threshold zero and includes third threshold one. The second threshold definition gives the exponent used in both terms of the equality.",
+    "correspondence": {
+      "conclusion": "The equality compares the generator count at the successor of the second Dao number to the generator count at that threshold plus one.",
+      "correspondence": "An ideal radical equality encodes primaryness at the maximal ideal. Nonzero polynomials in cotangent coordinates encode nonempty principal opens in the second threshold. Both colon equalities and the least size of a finite spanning set have their literal ideal-theoretic meaning.",
+      "definitions": "Definitions One dot One, One dot Two, and One dot Nine give general elements, the two kinds of fullness, and their least eventual thresholds. The Rees property subsection specifies the minimal generator count.",
+      "hypotheses": "The target quantifies over commutative Noetherian regular local rings of Krull dimension two with infinite residue field and over ideals primary to their maximal ideal whose third Dao number is at least one.",
+      "reviewer": "site-review-yiyH2qa6gNw1EO9aTTgzT_NwvfYkr-StS6m_b-eiAo8",
+      "scope": "This is the affirmative proposition asked in Question Four dot Sixteen with its inherited hypotheses. The preceding bounds and the finite product question on printed page four concern distinct statements.",
+      "source_statement": "Question Four dot Sixteen on printed page twenty-three asks whether the minimal generator count of the next maximal-ideal shift is exactly one more than that of the shift at the second Dao number. The phrase referring to the setting above points to Corollary Four dot Fifteen."
+    },
+    "dependencies": "Positive-dimensional regular local rings have a nonzerodivisor in their maximal ideal. Eventual fullness supplies both nonempty threshold sets, and Noetherianity supplies nonempty finite generator counts. The affine principal-open basis and the infinite-field polynomial identity principle justify the open-set encoding.",
+    "domains": "The ambient ring is commutative, unital and Noetherian by the ring and regular local instances. The residue field is infinite, the cotangent space has dimension two, and powers and cardinalities use natural numbers.",
+    "nonvacuity": "Example Two dot Two takes the ideal generated by the squares of the two variables of a power series ring over an infinite field. Its third Dao number is one, so the positivity hypothesis is attained.",
+    "preparer": "site-publication-3deb909d184bfb89e1b50effa409c21a1979683d",
+    "reviewer": "site-review-yiyH2qa6gNw1EO9aTTgzT_NwvfYkr-StS6m_b-eiAo8",
+    "source_sha256": "f66e5693a3dee3e513dbe96bff04ce639f7477764012db0f9cbcad034cfe3fd8",
+    "target_digest": "4b6d1c77d8280b3a09c4eea9b225519bf0ee3597d73d350199c3decb468725ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cleto B. Miranda-Neto",
+      "Douglas S. Queiroz",
+      "Rafael H. Trajano"
+    ],
+    "locator": "Question Four dot Sixteen on printed page twenty-three. Corollary Four dot Fifteen begins on printed page twenty-two and supplies the hypotheses.",
+    "path": "README.md",
+    "prior_credit": "Cleto B. Miranda-Neto, Douglas S. Queiroz, and Rafael H. Trajano posed the question and proved the preceding bounds. For the equality of the second and third Dao numbers, they cite H. Dao's Proposition Four dot Four in On Colon Operations and Special Types of Ideals.",
+    "revision": "3deb909d184bfb89e1b50effa409c21a1979683d",
+    "sha256": "f66e5693a3dee3e513dbe96bff04ce639f7477764012db0f9cbcad034cfe3fd8"
+  },
+  "source_digest": "f66e5693a3dee3e513dbe96bff04ce639f7477764012db0f9cbcad034cfe3fd8",
+  "sources": {
+    "README.md": {
+      "sha256": "f66e5693a3dee3e513dbe96bff04ce639f7477764012db0f9cbcad034cfe3fd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen IsLocalRing\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type*) [CommRing R] [regular : IsRegularLocalRing R]\n    [Infinite (ResidueField R)] (hdim : ringKrullDim R = 2) (I : Ideal R),\n    I.radical = maximalIdeal R →\n    let m := maximalIdeal R\n    let cotangentDimension : Module.finrank (ResidueField R) (CotangentSpace R) = 2 := by\n      have h := (IsRegularLocalRing.iff_finrank_cotangentSpace R).mp regular\n      rw [hdim] at h\n      exact_mod_cast h\n    let coordinates := (Module.finBasisOfFinrankEq _ _ cotangentDimension).equivFun\n    let fullThresholds : Set ℕ :=\n      {a | ∀ n ≥ a,\n        let J := I * m ^ n\n        ∃ p : MvPolynomial (Fin 2) (ResidueField R), p ≠ 0 ∧\n          ∀ x : m, MvPolynomial.eval (coordinates (m.toCotangent x)) p ≠ 0 →\n            J.colon ({(x : R)} : Set R) = J.colon (m : Set R)}\n    let weaklyFullThresholds : Set ℕ :=\n      {a | ∀ n ≥ a, ((I * m ^ n) * m).colon (m : Set R) = I * m ^ n}\n    let generatorCount (J : Ideal R) : ℕ :=\n      sInf {n : ℕ | ∃ generators : Finset R,\n        generators.card = n ∧ Ideal.span (generators : Set R) = J}\n    let t := sInf fullThresholds\n    1 ≤ sInf weaklyFullThresholds →\n      generatorCount (I * m ^ (t + 1)) = generatorCount (I * m ^ t) + 1\n",
+    "state": "preparing",
+    "target_digest": "4b6d1c77d8280b3a09c4eea9b225519bf0ee3597d73d350199c3decb468725ec"
+  },
+  "target_id": "proposition"
+}
