@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-231704-EB5B-MinimalGeneratorGrowthAtTheSecondDaoNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(R,\\mathfrak m)$ be any two-dimensional regular local ring with infinite residue field. Let $I$ be any $\\mathfrak m$-primary ideal with $d_{3\\mathfrak m}(I)\\ge 1$, and put $t=d_{2\\mathfrak m}(I)$. Write $\\mu(K)$ for the least number of generators of an ideal $K$ over $R$.\n\nIs it always true that\n$$\\mu(I\\mathfrak m^{t+1})=\\mu(I\\mathfrak m^t)+1?$$",
+          "title": "Growth in the minimal number of generators at the second Dao number",
+          "value": "The question asks for the exact change in the minimal number of generators at the second Dao number. An affirmative answer follows by comparing the two lengths over the discrete valuation ring obtained from a common general parameter."
+        },
+        "zh": {
+          "statement": "设 $(R,\\mathfrak m)$ 为任意剩余域无限的二维正则局部环，$I$ 为任意满足 $d_{3\\mathfrak m}(I)\\ge 1$ 的 $\\mathfrak m$-准素理想。令 $t=d_{2\\mathfrak m}(I)$，并以 $\\mu(K)$ 表示理想 $K$ 在 $R$ 上的最小生成元数。\n\n下式是否恒成立？\n$$\\mu(I\\mathfrak m^{t+1})=\\mu(I\\mathfrak m^t)+1\\;?$$",
+          "title": "第二 Dao 数处的最小生成元数增长",
+          "value": "原问求第二 Dao 数所确定的两次相邻移位之间，最小生成元数的准确增量。选取同一个一般参数并在所得离散赋值环上比较两个长度，可以推出肯定答案。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cleto B. Miranda-Neto",
+          "Douglas S. Queiroz",
+          "Rafael H. Trajano"
+        ],
+        "locator": "Question Four dot Sixteen on printed page twenty-three. Corollary Four dot Fifteen begins on printed page twenty-two and supplies the hypotheses.",
+        "path": "README.md",
+        "prior_credit": "Cleto B. Miranda-Neto, Douglas S. Queiroz, and Rafael H. Trajano posed the question and proved the preceding bounds. For the equality of the second and third Dao numbers, they cite H. Dao's Proposition Four dot Four in On Colon Operations and Special Types of Ideals.",
+        "revision": "3deb909d184bfb89e1b50effa409c21a1979683d",
+        "sha256": "f66e5693a3dee3e513dbe96bff04ce639f7477764012db0f9cbcad034cfe3fd8"
+      },
+      "state": "preparing",
+      "target_digest": "4b6d1c77d8280b3a09c4eea9b225519bf0ee3597d73d350199c3decb468725ec"
+    }
+  }
 }
